@@ -106,16 +106,13 @@ function updateUI() {
         counts[animal.info.category]++;
     });
 
-    // Update the global counter for simplicity in this version
-    document.getElementById('animal-count').textContent = animalsInZoo.length;
-
+    const habitatCount = Object.keys(counts).filter(key => counts[key] > 0).length;
+    document.getElementById('habitat-count').textContent = habitatCount;
 
     const nextButton = document.querySelector('#status-panel button');
     if (animalsInZoo.length > 0) {
         nextButton.disabled = false;
         // Check if we have enough major groups to progress
-        let habitatCount = Object.keys(counts).filter(key => counts[key] > 0).length;
-
         if (habitatCount < 3) { // We need at least three different zones filled!
             nextButton.textContent = `Need more habitats (Current: ${habitatCount}/4)`;
             nextButton.disabled = true;
