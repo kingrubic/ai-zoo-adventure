@@ -42,6 +42,11 @@ function getAnimalInfo(animalName) {
 function addAnimal(animalName) {
     const info = getAnimalInfo(animalName);
 
+    if (info.category === 'Unknown') {
+        alert(`❌ Unknown animal: "${animalName}". Please add it to the registry first.`);
+        return;
+    }
+
     // PREDICTIVE CHECK: Check if adding this creature violates any core zoning laws.
     // Conflicts are scoped to the SAME habitat zone only — predators in Wild don't block prey in Domestic.
     let conflictDetected = false;
