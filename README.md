@@ -1,10 +1,10 @@
-# 🦁 AI Zoo Adventure
+# AI Zoo Adventure
 
 > **A kids' zoo management game built in under 10 minutes with AI assistance** — proving that the future of software development is personal, accessible, and democratized.
 
 ---
 
-## 📖 The Story Behind This Project
+## The Story Behind This Project
 
 ### The Challenge
 
@@ -14,9 +14,9 @@ A curious 7-year-old asked for a game. I didn't have one ready. So I said: *"Tel
 
 In **under 10 minutes**, from verbal description to playable game:
 
-- 🎮 **The Vision**: "I want a zoo game where animals go into cages"
-- 🤖 **The Tool**: AI agent (Hermes) translating simple ideas into code
-- 🦁 **The Product**: A working zoo management game with habitat sorting, conflict detection, and progressive levels
+- **The Vision**: "I want a zoo game where animals go into cages"
+- **The Tool**: AI agent (Hermes) translating simple ideas into code
+- **The Product**: A working zoo management game with habitat sorting, conflict detection, and progressive levels
 
 ### The Bigger Picture
 
@@ -31,7 +31,7 @@ This isn't just about making a game. This is about **the democratization of crea
 
 ---
 
-## 🎮 About the Game
+## About the Game
 
 **AI Zoo Adventure** is a zoo management game where players:
 
@@ -42,14 +42,14 @@ This isn't just about making a game. This is about **the democratization of crea
 
 ### Game Features
 
-- ✅ **4 Habitat Zones**: Farm animals, wild beasts, birds, and aquatic life
-- ✅ **Conflict Detection**: Predator/prey restrictions prevent unrealistic combinations
-- ✅ **Progression System**: Unlock new levels by satisfying visitor requirements
-- ✅ **Emoji-Based Graphics**: Lightweight, fast-loading, universally supported
+- **4 Habitat Zones**: Farm animals, wild beasts, birds, and aquatic life
+- **Conflict Detection**: Predator/prey restrictions prevent unrealistic combinations
+- **Progression System**: Unlock new levels by satisfying visitor requirements
+- **Emoji-Based Graphics**: Lightweight, fast-loading, universally supported
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Play in Browser
 
@@ -67,7 +67,7 @@ python3 -m http.server 8000
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ### File Structure
 
@@ -150,7 +150,7 @@ When a child can:
 
 ---
 
-## 🌟 What Makes This Special
+## What Makes This Special
 
 ### Speed of Creation
 
@@ -179,7 +179,7 @@ This prototype can evolve into:
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on:
 - Adding new animals
@@ -189,13 +189,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on:
 
 ---
 
-## 📜 License
+## License
 
 MIT License — Feel free to use, modify, and distribute this code for any purpose.
 
 ---
 
-## 💡 The Takeaway
+## The Takeaway
 
 > **"What if the constraint isn't 'can we build this?' but 'can you imagine it?'"**
 
@@ -203,4 +203,4 @@ This project proves that AI-assisted development isn't just faster — it's **mo
 
 ---
 
-*Built with ❤️, 🤖, and a curious 7-year-old*
+*Built with , , and a curious 7-year-old*

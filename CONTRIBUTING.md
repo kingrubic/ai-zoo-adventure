@@ -1,4 +1,4 @@
-# 🌟 Contributing to AI Zoo Adventure
+# Contributing to AI Zoo Adventure
 
 Thank you for wanting to contribute! This document helps you add new animals, features, and improvements.
 
@@ -6,7 +6,7 @@ Thank you for wanting to contribute! This document helps you add new animals, fe
 
 ## Quick Wins (Beginner-Friendly)
 
-### 🐘 Add a New Animal
+### Add a New Animal
 
 **3 simple steps:**
 
@@ -42,7 +42,7 @@ Open the game and click your new button. The animal should appear in the correct
 
 ---
 
-### 🎨 Understanding Animal Categories
+### Understanding Animal Categories
 
 | Category | Description | Examples |
 |----------|-------------|----------|
@@ -55,7 +55,7 @@ Open the game and click your new button. The animal should appear in the correct
 
 ## Intermediate Contributions
 
-### 🎯 Add a New Game Level
+### Add a New Game Level
 
 In `game.js`, modify `checkAndAdvanceLevel()` to add new progression:
 
@@ -75,7 +75,7 @@ function checkAndAdvanceLevel() {
 }
 ```
 
-### 🐛 Fix Predator Conflict Logic
+### Fix Predator Conflict Logic
 
 The current conflict detection is simple. You could enhance it:
 
@@ -92,7 +92,7 @@ const COMPATIBILITY = {
 
 ## Advanced Contributions
 
-### 🖼️ Replace Emojis with Images
+### Replace Emojis with Images
 
 **In `game.js`:**
 
@@ -118,7 +118,7 @@ const COMPATIBILITY = {
 }
 ```
 
-### 🎮 Add Drag-and-Drop
+### Add Drag-and-Drop
 
 Replace button clicks with drag-and-drop:
 
@@ -193,4 +193,4 @@ If you're unsure how to implement something, **open an issue** and ask! The whol
 
 ---
 
-*Remember: This game was built in 10 minutes by someone with zero game dev experience, just clear ideas and AI help. You can too! 🚀*
+*Remember: This game was built in 10 minutes by someone with zero game dev experience, just clear ideas and AI help. You can too! *
