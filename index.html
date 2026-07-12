@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wonderful Zoo Adventure!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+        <h1>🦁 The Amazing Critter Drop-off Point 🧺</h1>
+        <!-- Uses p tag for general instruction area -->
+        <p class="instruction">Welcome, Zookeeper! We must sort and drop off all the newly arrived critters for our dedicated visiting guests!</p>
+
+        <!-- Status Panel: Enhanced to show current goal -->
+        <div id="status-panel">
+            <h2 style="color:#7b3f00;">Current Level: <span id="current-level">1</span></h2>
+            <p>Critters Collected: <span id="animal-count">0</span> / 5</p>
+            <button onclick="checkAndAdvanceLevel()">Drop Off Critters for Visitors (Next Level)</button>
+        </div>
+
+        <!-- LEVEL GOAL DISPLAY -->
+        <div id="level-goal" class="instruction" style="background-color: #fffacd; border-style: dashed; display:block;"> 
+            Level Goal: Collect a balanced mix of species to satisfy today's diverse visitors!
+        </div>
+
+
+        <!-- Main Exhibit Area -->
+        <h2 style="color:#7b3f00;">🔬 The Zoo Habitats and Cages</h2>
+        <div id="zoo-habitat-container">
+
+            <!-- 1. Domestic Animals Cage (Farm/Rural) -->
+            <div class="exhibit-area domestic" data-category="Domestic" ondragover="event.preventDefault()">
+                <h3 class="area-title">🏡 Domestic Friends & Farm Life</h3>
+                <div id="domestic-cage" class="cage">
+                    <!-- *VISIBLE* Creatures dropped here -->
+                </div >
+            </div>
+
+            <!-- 2. Wild Animals Cage (Savannah/Forest) -->
+            <div class="exhibit-area wild" data-category="Wild" ondragover="event.preventDefault()">
+                <h3 class="area-title">🦁 Wild Beasts & Jungle Life</h3>
+                <div id="wild-cage" class="cage">
+                    <!-- *VISIBLE* Creatures dropped here -->
+                </div >
+            </div>
+
+             <!-- 3. Aviary (Birds only) - Separate/Elevated! -->
+            <div class="exhibit-area avian" data-category="Avian" ondragover="event.preventDefault()">
+                <h3 class="area-title">🦜 Sky High Aviary</h3>
+                <div id="avian-cage" class="cage">
+                    <!-- *VISIBLE* Birds drop here -->
+                </div>
+            </div>
+             
+            <!-- 4. Aquatic Habitat (Pond/River) - Separated by water! -->
+            <div class="exhibit-area aquatic" data-category="Aquatic" ondragover="event.preventDefault()">
+                <h3 class="area-title">🐟 Peaceful Pond & River</h3>
+                <div id="aquatic-cage" class="cage">
+                    <!-- *VISIBLE* Fish drop here -->
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- CONTROL PANEL (DROP-OFF STATION) -->
+        <div id="control-panel" class="exhibit-area" style="width: 100%;">
+            <h3>✨ Critters Available to Drop Off Today:</h3>
+            
+            <!-- Buttons now include data-* attributes for JS logic ONLY, and the inner HTML displays emojis -->
+            <button class="animal-card domestic-card" 
+                    data-animal="Pig 🐷" data-category="Domestic" 
+                    onclick="addAnimal('Pig')">Add Pig</button>
+            
+            <button class="animal-card domestic-card" 
+                    data-animal="Horse 🐴" data-category="Domestic" 
+                    onclick="addAnimal('Horse')">Add Horse</button>
+
+            <button class="animal-card wild-card" 
+                    data-animal="Lion 🦁" data-category="Wild" 
+                    onclick="addAnimal('Lion')">Add Lion</button>
+            
+            <button class="animal-card wild-card" 
+                    data-animal="Monkey 🐒" data-category="Wild" 
+                    onclick="addAnimal('Monkey')">Add Monkey</button>
+
+            <button class="animal-card avian-card" 
+                    data-animal="Parrot 🦜" data-category="Avian" 
+                    onclick="addAnimal('Parrot')">Add Parrot</button>
+            
+             <!-- Fish uses Goldfish emoji now -->
+            <button class="animal-card aquatic-card" 
+                    data-animal="Goldfish 🐠" data-category="Aquatic" 
+                    onclick="addAnimal('Goldfish')">Add Goldfish</button>
+
+        </div >
+
+
+    </div >
+
+    <script src="game.js"></script>
+</body>
+</html>
