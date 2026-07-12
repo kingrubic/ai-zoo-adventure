@@ -1,7 +1,8 @@
 /* General Body Styling - Updated for Rustic Zoo */
 body {
     font-family: 'Georgia', serif;
-    background-color: #cce5cc; /* Lighter, more approachable outdoor feel */
+    background-color: #cce5cc;
+    /* Lighter, more approachable outdoor feel */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -10,8 +11,10 @@ body {
 }
 
 #game-container {
-    background-color: #fffaf0; /* Creamy, old paper/board background */
-    border: 25px solid #8b4513; /* Rich wood border framing a whole exhibit */
+    background-color: #fffaf0;
+    /* Creamy, old paper/board background */
+    border: 25px solid #8b4513;
+    /* Rich wood border framing a whole exhibit */
     border-radius: 25px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
     padding: 30px;
@@ -20,7 +23,8 @@ body {
 }
 
 h1 {
-    color: #7b3f00; /* Deep wood brown title */
+    color: #7b3f00;
+    /* Deep wood brown title */
     margin-bottom: -5px;
     font-size: 3em;
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
@@ -28,7 +32,8 @@ h1 {
 
 .instruction {
     font-style: italic;
-    color: #4b5320; /* Forest green instructions */
+    color: #4b5320;
+    /* Forest green instructions */
     margin-bottom: 20px;
     padding: 10px;
     border: 2px dashed #8b4513;
@@ -40,7 +45,8 @@ h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #d2b48c; /* Tan/Wood color for status bar */
+    background-color: #d2b48c;
+    /* Tan/Wood color for status bar */
     border-radius: 10px;
     padding: 15px 30px;
     margin-bottom: 25px;
@@ -63,7 +69,7 @@ h1 {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
-    margin-bottom: 25px; 
+    margin-bottom: 25px;
     border-radius: 15px;
 }
 
@@ -71,7 +77,8 @@ h1 {
     /* Base cage styling */
     min-width: 200px;
     background-color: rgba(255, 255, 255, 0.7);
-    border: 3px solid #6e4d39; /* Darker inner cage frame */
+    border: 3px solid #6e4d39;
+    /* Darker inner cage frame */
     padding: 15px;
     border-radius: 12px;
     flex-grow: 1;
@@ -79,28 +86,89 @@ h1 {
 }
 
 /* Specific Exhibit Category Styling */
-.domestic .zoo-creature { border-color: #b8860b; background-color: rgba(255, 242, 193, 0.9); } /* Light yellow/gold */
-.wild .zoo-creature { border-color: #d9534f; background-color: rgba(255, 200, 200, 0.9); } /* Light red/coral for wild danger */
-.avian .zoo-creature { border-color: #33aaff; background-color: rgba(173, 216, 230, 0.8); } /* Light blue for sky */
-.aquatic .cage { background-color: rgba(100, 149, 237, 0.5); border-bottom: 5px solid #4682b4; } /* Blue/water feel for the cage base */
+.domestic .zoo-creature {
+    border-color: #b8860b;
+    background-color: rgba(255, 242, 193, 0.9);
+}
+
+/* Light yellow/gold */
+.wild .zoo-creature {
+    border-color: #d9534f;
+    background-color: rgba(255, 200, 200, 0.9);
+}
+
+/* Light red/coral for wild danger */
+.avian .zoo-creature {
+    border-color: #33aaff;
+    background-color: rgba(173, 216, 230, 0.8);
+}
+
+/* Light blue for sky */
+.aquatic .cage {
+    background-color: rgba(100, 149, 237, 0.5);
+    border-bottom: 5px solid #4682b4;
+}
+
+/* Blue/water feel for the cage base */
 
 /* Individual Animal Item Display within a Cage */
-.zoo-creature { 
+.zoo-creature {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     padding: 10px;
-    margin-bottom: 5px; 
+    margin-bottom: 5px;
     border-radius: 8px;
     transition: transform 0.3s;
 }
 
 
 /* Controls styles */
-#control-panel h3 { margin-top: 20px;}
+#control-panel h3 {
+    margin-top: 20px;
+}
 
 /* Specific animal button styling for clarity on card types in the control panel */
-.domestic-card { border: 3px solid #b8860b !important; background-color: #ffeecc; }
-.wild-card { border: 3px solid #d9534f !important; background-color: #feebeb; }
-/* Need to ensure that adding an emoji class for readability */
+.domestic-card {
+    border: 3px solid #b8860b !important;
+    background-color: #ffeecc;
+}
+
+.wild-card {
+    border: 3px solid #d9534f !important;
+    background-color: #feebeb;
+}
+
+.avian-card {
+    border: 3px solid #33aaff !important;
+    background-color: #e6f3ff;
+}
+
+.aquatic-card {
+    border: 3px solid #4682b4 !important;
+    background-color: #d4e6f1;
+}
+
+/* Level-up banner (transient notification shown after advancing levels) */
+.level-banner {
+    background-color: #fffacd;
+    border: 3px dashed #4caf50;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

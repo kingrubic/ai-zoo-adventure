@@ -5,7 +5,7 @@ let currentLevel = 1;
  * Level requirements are now based on habitat balance to keep critics happy.
  * Requires at least one animal from each of the three core zones.
  */
-const TOTAL_REQUIRED_ANIMALS = 5; 
+const TOTAL_REQUIRED_ANIMALS = 5;
 let animalsInZoo = []; // Stores { name, category }
 
 // --- HABITAT COMPATIBILITY LOGIC ---
@@ -23,7 +23,7 @@ function getAnimalInfo(animalName) {
         'Pig': { category: 'Domestic', emoji: '🐷', rarity: 'common', type: 'domestic' }, // NEW FARM ANIMAL
         'Horse': { category: 'Domestic', emoji: '🐴', rarity: 'uncommon', type: 'domestic' }, // NEW FARM ANIMAL
         // Adding a bird and a fish example to test the new habitats
-        'Parrot': { category: 'Avian', emoji: '🦜', rarity: 'uncommon', type: 'bird' }, 
+        'Parrot': { category: 'Avian', emoji: '🦜', rarity: 'uncommon', type: 'bird' },
         'Goldfish': { category: 'Aquatic', emoji: '🐠', rarity: 'exotic', type: 'aquatic_fish' }
     };
 
@@ -43,21 +43,21 @@ function addAnimal(animalName) {
     const info = getAnimalInfo(animalName);
 
     // PREDICTIVE CHECK: Check if adding this creature violates any core zoning laws.
-    // Since the entire inventory is being built by dropping off animals, we just check if the current 'zoo' has conflicting items.
-    let conflictDetected = false; 
+    // Conflicts are scoped to the SAME habitat zone only — predators in Wild don't block prey in Domestic.
+    let conflictDetected = false;
     for (const existingAnimal of animalsInZoo) {
-        const existingInfo = getAnimalInfo(existingAnimal.name);
+        // Only check conflicts within the same habitat zone
+        if (existingAnimal.info.category !== info.category) continue;
 
-        // Rule: No predator/prey conflicts allowed in the same habitat zone at once.
-        if ((info.type === 'predator' && existingInfo.type !== 'predator') || 
-            (existingInfo.type === 'predator' && info.type !== 'predator')) {
+        if ((info.type === 'predator' && existingAnimal.info.type !== 'predator') ||
+            (existingAnimal.info.type === 'predator' && info.type !== 'predator')) {
             conflictDetected = true;
             break;
         }
     }
 
     if (conflictDetected) {
-        alert(`🚨 STOP! Warning zookeeper: The ${animalName}'s presence might be dangerous near other species currently housed here.`);
+        alert(`🚨 STOP! Warning zookeeper: The ${animalName}'s presence might be dangerous near other species currently housed in the ${info.category} habitat.`);
         return;
     }
 
@@ -83,7 +83,7 @@ function addAnimal(animalName) {
     } else {
         // Fallback if the container ID is missing in HTML
         console.error(`Error: Could not find the target cage habitat with id: ${targetCageId}`);
-        return; 
+        return;
     }
 
     // 3. Update Game State and UI
@@ -91,7 +91,6 @@ function addAnimal(animalName) {
     updateUI();
 
     alert(`🎊 Success! We dropped off a beautiful ${info.emoji}${animalName}! The local visitors will love it there.`);
-    document.getElementById('status-panel button').disabled = false; // Always enable the next level button if we just added anything
 }
 
 
@@ -148,16 +147,33 @@ function checkAndAdvanceLevel() {
     }
 
     // If successful: Advance Level
+    // If successful: Advance Level — clear animals from cages but PRESERVE the cage structure
     currentLevel++;
-    document.getElementById('zoo-habitat-container').innerHTML = `
-        <h2 style="color:#7b3f00;">🎉 LEVEL ${currentLevel} UNLOCKED! 🌿</h2>
-        <p class="instruction" style="border-color: #4caf50; color: #4caf50;">The visitors loved our zoo! We are ready for the next biomes!</p>
-    `;
 
-    // Clear and reset state for level up feel
-    animalsInZoo = []; 
-    currentLevel = Math.floor(currentLevel); // Keep it simple or reset all internal counters
-    updateUI();
+    // Clear each cage's contents but keep the cage elements themselves so animals can be added in the new level
+    document.querySelectorAll('.cage').forEach(cage => {
+        cage.innerHTML = '';
+    });
+
+    // Show a transient level-up banner above the habitats
+    const container = document.getElementById('zoo-habitat-container');
+    const banner = document.createElement('div');
+    banner.id = 'level-up-banner';
+    banner.className = 'level-banner';
+    banner.innerHTML = `
+        <h2 style="color:#7b3f00;">🎉 LEVEL ${currentLevel} UNLOCKED! 🌿</h2>
+        <p class="instruction" style="border-color: #4caf50; color: #4caf50;">The visitors loved our zoo! We are ready for the next biomes</p>
+    `;
+    container.prepend(banner);
+
+    // Auto-dismiss the banner after a few seconds so it doesn't block the UI
+    setTimeout(() => {
+        const existingBanner = document.getElementById('level-up-banner');
+        if (existingBanner) existingBanner.remove();
+    }, 4000);
+
+    // Reset state for the next level
+    animalsInZoo = [];
 }
 
 
